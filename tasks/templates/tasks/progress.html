@@ -1,0 +1,13 @@
+{% extends "tasks/base.html" %}
+{% block content %}
+<section class="card">
+  <h2>4. Tiến độ</h2>
+  <div id="weekly-summary" class="weekly-summary">
+    <canvas id="weekly-chart" height="120" style="width:100%"></canvas>
+  </div>
+  <div class="row">
+    <a class="btn" href="{% url 'tasks:list' %}?export=csv" id="btn-export">Export CSV</a>
+  </div>
+</section>
+{% endblock %}
+

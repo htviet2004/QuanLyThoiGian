@@ -1,0 +1,22 @@
+{% extends "tasks/base.html" %}
+{% block content %}
+<section class="card reward" id="reward-card">
+  <h2>5. Khen thưởng</h2>
+  <p>Đã hoàn thành tất cả công việc!</p>
+  <div class="reward-media">
+    <img id="reward-img" alt="reward" />
+  </div>
+</section>
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    var imgs = [
+      'https://media.giphy.com/media/111ebonMs90YLu/giphy.gif',
+      'https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif',
+      'https://media.giphy.com/media/l0ExnZUvfRrUO/giphy.gif'
+    ];
+    var el = document.getElementById('reward-img');
+    if (el) el.src = imgs[Math.floor(Math.random()*imgs.length)];
+  });
+</script>
+{% endblock %}
+

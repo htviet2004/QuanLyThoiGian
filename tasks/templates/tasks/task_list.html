@@ -1,0 +1,39 @@
+{% extends "tasks/base.html" %}
+{% block content %}
+<section class="card">
+  <div class="row space-between center">
+    <h2>1. Danh sách công việc</h2>
+    <form action="{% url 'tasks:create' %}" method="get">
+      <button class="btn primary" type="submit">+ Add Task</button>
+    </form>
+  </div>
+  <div class="progress">
+    <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+    <span id="progress-label">0%</span>
+  </div>
+  <ul class="task-list" id="task-list">
+    {% for t in tasks %}
+      <li class="task-item" data-id="{{ t.id }}">
+        <div class="row space-between">
+          <label class="checkbox">
+            <input type="checkbox" class="toggle" {% if t.is_completed %}checked{% endif %} />
+            <span class="title {% if t.is_completed %}done{% endif %}">{{ t.title }}</span>
+          </label>
+          <div class="actions">
+            <a class="btn" href="{% url 'tasks:update' t.id %}">Edit</a>
+            <form action="{% url 'tasks:delete' t.id %}" method="post" class="inline-form delete-form">
+              {% csrf_token %}
+              <button class="btn danger" type="submit">Delete</button>
+            </form>
+          </div>
+        </div>
+        {% if t.description %}
+          <p class="desc">{{ t.description }}</p>
+        {% endif %}
+      </li>
+    {% empty %}
+      <li>No tasks yet.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

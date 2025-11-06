@@ -1,0 +1,20 @@
+{% extends "tasks/base.html" %}
+{% block content %}
+<section class="card timer">
+  <h2>2. Đồng hồ Pomodoro</h2>
+  <div class="timer-display" id="timer-display">25:00</div>
+  <div class="row">
+    <button class="btn primary" id="btn-start">Start</button>
+    <button class="btn" id="btn-pause">Pause</button>
+    <button class="btn" id="btn-resume">Resume</button>
+    <button class="btn danger" id="btn-reset">Reset</button>
+  </div>
+  <div class="row small muted">
+    <span>Pomodoros: <strong id="pomodoro-count">0</strong></span>
+    <label class="chip">
+      <input type="checkbox" id="short-break" checked /> 25/5
+    </label>
+  </div>
+</section>
+{% endblock %}
+

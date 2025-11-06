@@ -1,0 +1,22 @@
+{% extends "tasks/base.html" %}
+{% block content %}
+<section class="card">
+  <h2>3. Nhắc nhở</h2>
+  <p class="muted">Hiển thị pop-up sau 10 phút hoàn thành.</p>
+  <div class="row">
+    <button class="btn" id="test-reminder">Test reminder in 10s</button>
+  </div>
+</section>
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    const btn = document.getElementById('test-reminder');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      setTimeout(function(){
+        alert('Task hoàn thành chưa? / タスクは完了しましたか？');
+      }, 10000);
+    });
+  });
+  </script>
+{% endblock %}
+

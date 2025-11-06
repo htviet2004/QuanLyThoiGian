@@ -1,0 +1,15 @@
+{% extends "tasks/base.html" %}
+{% load static %}
+{% block content %}
+<section class="card">
+  <h2>{% if mode == 'create' %}New Task{% else %}Edit Task{% endif %}</h2>
+  <form method="post" class="form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="row">
+      <button class="btn primary" type="submit">Save</button>
+      <a class="btn" href="{% url 'tasks:list' %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
