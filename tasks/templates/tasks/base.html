@@ -1,11 +1,12 @@
 {% load static %}
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="utf-8" />
-  <title>Task Manager</title>
+  <title>Quản lý công việc & Pomodoro</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link href="{% static 'tasks/css/styles.css' %}" rel="stylesheet" />
+  <link href="{% static 'tasks/css/base.css' %}" rel="stylesheet" />
+  {% block extra_css %}{% endblock %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -13,17 +14,17 @@
 <body>
   <header class="container header">
     <div class="brand">
+      <div class="logo">🗂️</div>
       <div class="titles">
-        <h1>Pomodoro Task Manager</h1>
+        <h1>Quản lý công việc & Pomodoro</h1>
+        <p class="subtitle">Tổ chức công việc và tập trung với kỹ thuật Pomodoro</p>
       </div>
     </div>
-    <nav class="nav">
-      <a href="{% url 'tasks:list' %}" class="nav-link">Tasks</a>
-      <a href="{% url 'tasks:pomodoro' %}" class="nav-link">Pomodoro</a>
-      <a href="{% url 'tasks:reminders' %}" class="nav-link">Reminders</a>
-      <a href="{% url 'tasks:progress' %}" class="nav-link">Progress</a>
-      <a href="{% url 'tasks:reward' %}" class="nav-link">Reward</a>
-      <a href="{% url 'tasks:create' %}" class="btn">+ New Task</a>
+    <nav class="nav pills">
+      <a href="{% url 'tasks:list' %}" class="nav-link">📝 Công việc</a>
+      <a href="{% url 'tasks:pomodoro' %}" class="nav-link">⏱ Pomodoro</a>
+      <a href="{% url 'tasks:progress' %}" class="nav-link">📈 Tiến độ</a>
+      <a href="{% url 'tasks:reward' %}" class="nav-link">🏆 Kết quả</a>
     </nav>
   </header>
 
@@ -31,6 +32,7 @@
     {% block content %}{% endblock %}
   </main>
 
-  <script src="{% static 'tasks/js/main.js' %}"></script>
+  <script src="{% static 'tasks/js/core.js' %}"></script>
+  {% block extra_js %}{% endblock %}
 </body>
 </html>

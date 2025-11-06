@@ -2,9 +2,9 @@ from django.db import models
 
 class Task(models.Model):
     title = models.CharField(max_length=255)
-    description = models.TextField(blank=True)  # fix
+    description = models.TextField(blank=True)
+    estimated_minutes = models.PositiveIntegerField(default=25)
     is_completed = models.BooleanField(default=False)
-    completed_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

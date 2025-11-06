@@ -6,8 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const rewardImg = document.getElementById('reward-img');
 
   // CSRF
-  function getCookie(name){const v=`; ${document.cookie}`.split(`; ${name}=`);if(v.length===2) return v.pop().split(';').shift()}
-  const csrfToken = getCookie('csrftoken');
+  function getCookie(name){const value=`; ${document.cookie}`;const parts=value.split(`; ${name}=`);if(parts.length===2)return parts.pop().split(';').shift();}
 
   // Toggle complete via AJAX
   if (taskList) {
@@ -29,13 +28,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Progress update
   function updateProgress(){
-    if (!taskList) return;
-    const items = Array.from(taskList.querySelectorAll('.task-item'));
-    const total = items.length || 1;
-    const done = items.filter(i => i.querySelector('.toggle')?.checked).length;
-    const pct = Math.round((done/total)*100);
-    if (progressBar) progressBar.style.width = pct + '%';
-    if (progressLabel) progressLabel.textContent = pct + '%';
+    const list=document.getElementById('task-list');
+    const bar=document.getElementById('progress-bar');
+    const label=document.getElementById('progress-label');
+    if(!list||!bar||!label) return;
+    const items=[...list.querySelectorAll('.task-item')];
+    const total=items.length;
+    const done=items.filter(i=>i.querySelector('.toggle')?.checked).length;
+    const percent=total?Math.round((done/total)*100):0;
+    bar.style.width=percent+'%';
+    label.textContent=percent+'%';
   }
   updateProgress();
 

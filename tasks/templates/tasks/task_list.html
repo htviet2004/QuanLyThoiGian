@@ -1,16 +1,41 @@
 {% extends "tasks/base.html" %}
+{% load static %}
+{% block extra_css %}
+<link href="{% static 'tasks/css/home.css' %}" rel="stylesheet" />
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'tasks/js/home.js' %}"></script>
+{% endblock %}
+
 {% block content %}
 <section class="card">
-  <div class="row space-between center">
-    <h2>1. Danh sách công việc</h2>
-    <form action="{% url 'tasks:create' %}" method="get">
-      <button class="btn primary" type="submit">+ Add Task</button>
-    </form>
+  <h2>Danh sách công việc</h2>
+  <form action="{% url 'tasks:create' %}" method="post" class="add-form">
+    {% csrf_token %}
+    <div class="grid inputs">
+      <div class="form-field">
+        <label for="id_title">Tên công việc</label>
+        <input type="text" name="title" id="id_title" class="input" placeholder="Nhập công việc mới..." required>
+      </div>
+      <div class="form-field w-140">
+        <label for="id_estimated_minutes">Thời gian dự kiến</label>
+        <input type="number" name="estimated_minutes" id="id_estimated_minutes" class="input" value="25" min="1" step="1">
+      </div>
+    </div>
+    <input type="hidden" name="is_completed" value="False">
+    <button class="btn primary wide" type="submit">+ Thêm việc mới</button>
+  </form>
+</section>
+
+<section class="card">
+  <div class="row space-between">
+    <h3>Tiến độ</h3>
+    <span id="progress-label">0%</span>
   </div>
   <div class="progress">
     <div class="progress-bar" id="progress-bar" style="width:0%"></div>
-    <span id="progress-label">0%</span>
   </div>
+
   <ul class="task-list" id="task-list">
     {% for t in tasks %}
       <li class="task-item" data-id="{{ t.id }}">
@@ -18,12 +43,13 @@
           <label class="checkbox">
             <input type="checkbox" class="toggle" {% if t.is_completed %}checked{% endif %} />
             <span class="title {% if t.is_completed %}done{% endif %}">{{ t.title }}</span>
+            <span class="chip muted">{{ t.estimated_minutes }} phút</span>
           </label>
           <div class="actions">
-            <a class="btn" href="{% url 'tasks:update' t.id %}">Edit</a>
+            <a class="btn" href="{% url 'tasks:update' t.id %}">Sửa</a>
             <form action="{% url 'tasks:delete' t.id %}" method="post" class="inline-form delete-form">
               {% csrf_token %}
-              <button class="btn danger" type="submit">Delete</button>
+              <button class="btn danger" type="submit">Xoá</button>
             </form>
           </div>
         </div>
@@ -32,7 +58,9 @@
         {% endif %}
       </li>
     {% empty %}
-      <li>No tasks yet.</li>
+      <li class="empty">
+        <div class="empty-box">Chưa có công việc nào. Hãy thêm công việc mới!</div>
+      </li>
     {% endfor %}
   </ul>
 </section>

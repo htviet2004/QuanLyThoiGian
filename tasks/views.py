@@ -9,15 +9,8 @@ from datetime import datetime, timedelta
 
 def task_list(request):
     tasks = Task.objects.all()
-    if request.GET.get('export') == 'csv':
-        response = HttpResponse(content_type='text/csv')
-        response['Content-Disposition'] = 'attachment; filename="tasks.csv"'
-        writer = csv.writer(response)
-        writer.writerow(['Title', 'Completed', 'Created At', 'Completed At'])
-        for t in tasks:
-            writer.writerow([t.title, 'Yes' if t.is_completed else 'No', t.created_at, t.completed_at or ''])
-        return response
-    return render(request, 'tasks/task_list.html', {'tasks': tasks})
+    form = TaskForm()
+    return render(request, 'tasks/task_list.html', {'tasks': tasks, 'form': form})
 
 def task_create(request):
     if request.method == 'POST':
